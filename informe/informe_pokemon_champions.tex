@@ -1,0 +1,288 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\usepackage{geometry}
+\geometry{top=17mm,bottom=17mm,left=19mm,right=19mm,headheight=13pt,headsep=5mm,footskip=8mm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,positioning}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.0pt}
+\definecolor{navy}{HTML}{183348}
+\definecolor{teal}{HTML}{14988D}
+\definecolor{blue}{HTML}{35749B}
+\definecolor{coral}{HTML}{E67B68}
+\definecolor{muted}{HTML}{607380}
+\definecolor{ice}{HTML}{F4F8FA}
+\definecolor{linecol}{HTML}{DDE8ED}
+\definecolor{pokered}{HTML}{E53E3E}
+\definecolor{pokeyellow}{HTML}{F2C94C}
+\definecolor{pokeblue}{HTML}{2D9CDB}
+\definecolor{pokecream}{HTML}{FFF8E7}
+\color{navy}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{muted}\footnotesize \pokeball[1.1]~POKÉMON CHAMPIONS \textbar\ MACHINE LEARNING}
+\fancyhead[R]{\color{muted}\footnotesize INFORME DE RESULTADOS}
+\fancyfoot[L]{\color{muted}\scriptsize Dataset y notebook aportados · 30 octubre 2026}
+\fancyfoot[R]{\color{muted}\scriptsize \thepage\,/\,6}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\color{navy}\fontsize{15}{17}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}{\color{teal}\fontsize{10.3}{12}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\captionsetup{font={small,color=muted},labelfont=bf,justification=raggedright,singlelinecheck=false,skip=3pt}
+\newtcolorbox{noteBox}[1][]{colback=ice,colframe=linecol,boxrule=.6pt,arc=1.5mm,left=3mm,right=3mm,top=2mm,bottom=2mm,#1}
+\newcommand{\kpi}[3]{\begin{tcolorbox}[colback=ice,colframe=linecol,boxrule=.5pt,arc=1.5mm,left=2.5mm,right=1mm,top=2.5mm,bottom=2.5mm]\textcolor{muted}{\scriptsize #1}\par\vspace{1pt}{\fontsize{18}{20}\selectfont\bfseries\color{navy}#2}\par\vspace{-1pt}\textcolor{muted}{\scriptsize #3}\end{tcolorbox}}
+\newcommand{\figcap}[1]{{\vspace{0pt}\color{muted}\scriptsize #1\par}}
+
+\newcommand{\pokeball}[1][1]{%
+\tikz[baseline=-0.6ex,scale=#1]{
+\draw[line width=0.35pt,color=navy,fill=white] (0,0) circle (0.12);
+\fill[pokered] (0,0) -- (-0.12,0) arc (180:0:0.12) -- cycle;
+\draw[line width=0.35pt,color=navy] (-0.12,0)--(0.12,0);
+\fill[white] (0,0) circle (0.035);
+\draw[line width=0.35pt,color=navy] (0,0) circle (0.035);
+}}
+\newcommand{\monsprite}[2][8mm]{\IfFileExists{sprites_pokemondb/#2.png}{\includegraphics[width=#1]{sprites_pokemondb/#2.png}}{\rule{#1}{0pt}}}
+\newcommand{\pokechip}[3]{%
+\begin{tcolorbox}[colback=white,colframe=linecol,boxrule=.4pt,arc=1.2mm,left=1mm,right=1mm,top=.8mm,bottom=.8mm,width=\linewidth,halign=center]
+\monsprite[8mm]{#1}\\[-1mm]{\scriptsize\bfseries #2}\\[-.3mm]{\tiny\color{muted}#3}
+\end{tcolorbox}}
+\newcommand{\setcard}[6]{%
+\begin{tcolorbox}[colback=ice,colframe=linecol,boxrule=.5pt,arc=1mm,left=1.5mm,right=2mm,top=1.5mm,bottom=1.5mm]
+\begin{minipage}[c]{.16\linewidth}\centering\monsprite[11mm]{#1}\end{minipage}\hfill
+\begin{minipage}[c]{.79\linewidth}
+{\small\bfseries\color{teal}#2} \hfill {\small\bfseries #3}\\
+{\scriptsize\color{muted} #4} \\
+{\scriptsize #5} \\
+{\tiny\color{muted} #6}
+\end{minipage}
+\end{tcolorbox}}
+
+\begin{document}
+\thispagestyle{fancy}
+
+{\color{teal}\bfseries\fontsize{10}{12}\selectfont \pokeball[1.2]~PROYECTO DE CLASIFICACIÓN BINARIA}\par
+\vspace{4pt}
+{\fontsize{22}{26}\selectfont\bfseries ¿Se puede predecir quién gana\\un combate de Pokémon Champions?}\par
+\vspace{4pt}
+{\color{muted}\large Informe visual de datos, modelos y resultados}\par
+\vspace{6pt}
+\begin{minipage}[t]{.322\linewidth}\kpi{COMBATES UTILIZABLES}{205.783}{Antes del combate}\end{minipage}\hfill
+\begin{minipage}[t]{.322\linewidth}\kpi{PRUEBA FINAL}{42.284}{De torneos posteriores}\end{minipage}\hfill
+\begin{minipage}[t]{.322\linewidth}\kpi{MEJOR ACCURACY}{57,85\,\%}{Logística optimizada}\end{minipage}
+
+\vspace{2pt}
+\begin{center}
+\begin{minipage}{.19\linewidth}\centering\pokechip{rillaboom}{Rillaboom}{47,6\,\% uso}\end{minipage}
+\begin{minipage}{.19\linewidth}\centering\pokechip{sneasler}{Sneasler}{37,8\,\% uso}\end{minipage}
+\begin{minipage}{.19\linewidth}\centering\pokechip{incineroar}{Incineroar}{33,9\,\% uso}\end{minipage}
+\begin{minipage}{.19\linewidth}\centering\pokechip{garchomp}{Garchomp}{26,6\,\% uso}\end{minipage}
+\begin{minipage}{.19\linewidth}\centering\pokechip{raichu}{Raichu}{24,6\,\% uso}\end{minipage}
+\end{center}
+
+\section{\pokeball[1.1]~1. Motivación}
+Elegimos este conjunto de datos porque permite estudiar los resultados de combates competitivos a partir de las \textbf{composiciones de los dos equipos}. La pregunta es concreta: \emph{¿hasta qué punto podemos predecir al ganador antes de empezar, sin utilizar la identidad ni las estadísticas de los jugadores?}
+
+La idea inicial era que especies, combinaciones y enfrentamientos favorables deberían aportar información. Para comprobarlo, usamos registros de torneos y separamos los combates futuros de los empleados para aprender.
+
+\vspace{2pt}
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Distribución de combates por regulación}\par
+\includegraphics[width=\linewidth]{figuras/01_volumen_regulacion.pdf}
+\figcap{M-B es la regulación con más registros. Las regulaciones desconocidas no entran en la comparación principal.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Especies más utilizadas en M-C}\par
+\includegraphics[width=\linewidth]{figuras/02_especies_frecuentes.pdf}
+\figcap{Porcentaje de equipos de M-C que contienen cada especie. Uso frecuente no significa ganar más.}
+\end{minipage}
+
+\begin{noteBox}
+\textbf{Qué predecimos:} victoria del equipo 1 (1) o del equipo 2 (0). La proporción de victorias del primero es del \textbf{50,94\,\%}: el problema está casi equilibrado. La predicción se realiza \textbf{antes de jugar}, sin datos personales de jugadores ni teratipos.
+\end{noteBox}
+
+\newpage
+\section{\pokeball[1.1]~2. Marco teórico}
+Se trata de una \textbf{clasificación supervisada}: cada combate tiene dos equipos (variables de entrada) y un ganador conocido (etiqueta). Se prueban modelos de distinta complejidad:
+
+\begin{minipage}[t]{.49\linewidth}
+\textbf{Regresión logística regularizada.} Combina las características de ambos equipos y estima una probabilidad de victoria. Sus coeficientes ayudan a interpretar relaciones; la regularización reduce el ajuste al ruido.\par
+\textbf{Árbol de decisión.} Separa los casos mediante preguntas sencillas. Es fácil de explicar, pero puede perder información si es demasiado pequeño.
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\textbf{LightGBM.} Combina numerosos árboles para captar relaciones no lineales. Su \emph{gain} indica qué variables son útiles para las decisiones del modelo.\par
+\textbf{Validación temporal y bootstrap.} Elegimos ajustes usando torneos anteriores y estimamos la variación de los resultados remuestreando torneos completos.
+\end{minipage}
+
+\vspace{8pt}
+{\bfseries\small Cómo pasa un combate por el sistema}\par
+\includegraphics[width=\linewidth]{figuras/03_flujo.pdf}
+
+\vspace{4pt}
+Las métricas son \textbf{Accuracy} (porcentaje de ganadores acertados), \textbf{ROC-AUC} (capacidad para ordenar ganadores por probabilidad) y \textbf{Log Loss} (penaliza probabilidades equivocadas, especialmente las demasiado seguras). Se comparan sobre los \textbf{mismos 42.284 combates de prueba}.
+
+\vspace{2pt}
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Porcentaje de aciertos: comparación global}\par
+\includegraphics[width=\linewidth]{figuras/04_accuracy_modelos.pdf}
+\figcap{Mayor es mejor. La línea discontinua marca el 50\,\% de referencia.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Calidad de la discriminación y las probabilidades}\par
+\includegraphics[width=\linewidth]{figuras/05_auc_loss.pdf}
+\figcap{ROC-AUC: mayor es mejor. Log Loss: menor es mejor.}
+\end{minipage}
+
+\begin{noteBox}
+\textbf{Resultado principal:} el modelo optimizado consigue \textbf{57,85\,\%} de Accuracy, \textbf{0,6131} de ROC-AUC y \textbf{0,6723} de Log Loss. Supera al modelo inicial de especies (\textbf{54,83\,\%}) en \textbf{3,02 puntos porcentuales}, aunque sigue lejos de una predicción fiable en todos los combates.
+\end{noteBox}
+
+\newpage
+\section{\pokeball[1.1]~3. Implementación}
+Se unieron las tablas de combates, participaciones y Pokémon por torneo y jugador. La representación pasó de incluir solo la diferencia de especies a conservar \textbf{ambos equipos completos}, con sus objetos, habilidades, naturalezas, movimientos y combinaciones de set. Después añadimos parejas aliadas, señales tácticas e interacciones entre especies rivales.
+
+Para evitar aprender del futuro, el \textbf{vocabulario de variables, la selección y los hiperparámetros} se ajustan con los datos anteriores al bloque de prueba. Los modelos se evalúan por separado en M-A, M-B y M-C; después se agregan las predicciones. También se ensayaron agrupamientos de equipos y selección de variables.
+
+\vspace{3pt}
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Información que utiliza cada modelo}\par
+\includegraphics[width=\linewidth]{figuras/06_variables_por_modelo.pdf}
+\figcap{El modelo optimizado incorpora los sets, las combinaciones aliadas y los enfrentamientos entre rivales, además de las especies.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Accuracy por regulación}\par
+\includegraphics[width=\linewidth]{figuras/07_accuracy_regulaciones.pdf}
+\figcap{Comparación entre especies, atributos completos y logística ajustada temporalmente.}
+\end{minipage}
+
+\vspace{7pt}
+{\bfseries\small Qué grupos de variables utiliza LightGBM}\par
+\includegraphics[width=.85\linewidth]{figuras/08_importancia_grupos.pdf}\par
+\figcap{Distribución porcentual del \emph{gain} de LightGBM dentro de cada regulación. No representa un efecto causal ni corresponde directamente a la regresión ganadora.}
+
+\begin{noteBox}
+\textbf{Decisión metodológica:} conservamos el modelo de \emph{solo especies} como referencia y seleccionamos la regresión con atributos e interacciones por \textbf{validación cronológica}. La prueba final no interviene en la búsqueda del parámetro de regularización.
+\end{noteBox}
+
+
+\newpage
+\section{\pokeball[1.1]~4. Regulación M-C: uso y rendimiento}
+Este análisis se limita a M-C, del \textbf{9 de septiembre al 28 de octubre de 2026}. Una aparición en el ranking de victorias significa que el Pokémon figuraba en el \textbf{equipo de seis} que disputó el combate; no sabemos si fue uno de los cuatro elegidos en cada partida.
+
+\vspace{1pt}
+\begin{minipage}[t]{.322\linewidth}\kpi{COMBATES M-C}{40.546}{Con ambos equipos completos}\end{minipage}\hfill
+\begin{minipage}[t]{.322\linewidth}\kpi{EQUIPOS REGISTRADOS}{17.663}{Participación por torneo y jugador}\end{minipage}\hfill
+\begin{minipage}[t]{.322\linewidth}\kpi{TORNEOS}{395}{Con combates válidos}\end{minipage}
+
+\vspace{2pt}
+\begin{center}
+\begin{minipage}{.22\linewidth}\centering\pokechip{annihilape}{Annihilape}{55,0\,\% WR}\end{minipage}
+\begin{minipage}{.22\linewidth}\centering\pokechip{kingambit}{Kingambit}{52,3\,\% WR}\end{minipage}
+\begin{minipage}{.22\linewidth}\centering\pokechip{charizard}{Charizard}{set top}\end{minipage}
+\begin{minipage}{.22\linewidth}\centering\pokechip{sinistcha}{Sinistcha}{pareja top}\end{minipage}
+\end{center}
+
+\vspace{3pt}
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Más utilizados en M-C}\par
+\includegraphics[width=\linewidth]{figuras/12_mc_uso.pdf}
+\figcap{Cuota de equipos distintos que contienen cada especie. Rillaboom aparece en el 47,6\,\%.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Mayor \% de victorias (mín. 2.500 combates)}\par
+\includegraphics[width=\linewidth]{figuras/13_mc_victorias.pdf}
+\figcap{Porcentaje de combates ganados por equipos que incluyen la especie; al lado, nº de combates observados.}
+\end{minipage}
+
+\vspace{7pt}
+{\bfseries\small Popularidad frente a resultado: ¿usar más implica ganar más?}\par
+\includegraphics[width=.95\linewidth]{figuras/14_mc_popularidad_exito.pdf}\par
+\figcap{Cada punto es una especie con al menos 1.000 combates. El tamaño refleja cuántos combates acumula. La línea discontinua marca el 50\,\%.}
+
+\begin{noteBox}
+\textbf{Lectura:} Rillaboom es el más común, pero sus equipos ganan el \textbf{50,5\,\%} de los combates. Annihilape llega al \textbf{55,0\,\%} con 2.672 combates, sin tener una cuota de uso alta. Los datos describen asociaciones; \textbf{no prueban que una especie cause las victorias}.
+\end{noteBox}
+
+\newpage
+\section*{\pokeball[1.1]~M-C: mejores parejas y sets observados}
+Una pareja se cuenta cuando los dos Pokémon aparecen en el \textbf{mismo equipo de seis}. Para reducir extremos por muestras pequeñas, exigimos \textbf{1.200 combates} por pareja y \textbf{900 combates} por variante exacta de set.
+
+\vspace{2pt}
+\begin{minipage}[t]{.56\linewidth}
+{\bfseries\small Parejas aliadas con mayor porcentaje de victorias}\par
+\includegraphics[width=\linewidth]{figuras/15_mc_parejas.pdf}
+\figcap{Victorias de equipos con ambos Pokémon, seguidas del número de combates. No mide sinergia causal.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.41\linewidth}
+{\bfseries\small Sets destacados en especies relevantes}\par
+\includegraphics[width=\linewidth]{figuras/16_mc_sets.pdf}
+\figcap{Variante con mejor porcentaje observado de cada especie, entre las que alcanzan 900 combates.}
+\end{minipage}
+
+\vspace{5pt}
+{\bfseries\small Fichas de los sets: objeto · habilidad · naturaleza · cuatro movimientos}\par
+\vspace{1pt}
+\input{mc_sets_cards.tex}
+
+\begin{noteBox}
+\textbf{Hallazgos:} \emph{Eternal Flower Floette + Sinistcha} lidera el ranking de parejas elegibles con \textbf{57,9\,\%} en 1.389 combates. Los sets mostrados tienen buenos resultados en este registro, pero su éxito depende también del resto del equipo, los rivales y los jugadores. \textbf{No son recomendaciones causales ni garantías de victoria.}
+\end{noteBox}
+
+\newpage
+\section{\pokeball[1.1]~5. Conclusiones}
+\textbf{Sí hay información predictiva en los equipos}, pero no suficiente para saber con seguridad quién ganará. Introducir sets completos y cruces entre rivales mejora la Accuracy global desde el \textbf{54,83\,\%} hasta el \textbf{57,85\,\%}. Las especies, sus movimientos y las interacciones aportan más que contar simplemente qué Pokémon aparecen.
+
+\vspace{4pt}
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small Si LightGBM duda, suele acertar menos}\par
+\includegraphics[width=\linewidth]{figuras/09_confianza_lightgbm.pdf}
+\figcap{Porcentaje acertado según confianza declarada por LightGBM. Los tramos altos tienen muchas menos partidas.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+{\bfseries\small ¿La mejora se mantiene por torneo?}\par
+\includegraphics[width=\linewidth]{figuras/10_bootstrap_torneos.pdf}
+\figcap{Diferencia de Accuracy (optimizada menos logística con parejas); puntos e IC del 95\,\%, remuestreados por torneo.}
+\end{minipage}
+
+\vspace{5pt}
+{\bfseries\small Mayor parecido entre equipos, más errores en LightGBM}\par
+\begin{center}
+\includegraphics[width=.78\linewidth]{figuras/11_equipos_similares.pdf}
+\end{center}
+\vspace{-7pt}
+\figcap{Cuando los rivales comparten tres o más especies, la Accuracy cae del 56,39\,\% al 53,04\,\%.}
+
+\subsection{Qué hemos aprendido}
+\begin{itemize}[leftmargin=5mm,itemsep=2pt,topsep=2pt]
+\item La predicción mejora cuando se describen \textbf{los sets y los enfrentamientos}, y no únicamente las especies.
+\item Los modelos más complejos no ganan necesariamente: \textbf{LightGBM no supera a la regresión optimizada} en Accuracy ni ROC-AUC global.
+\item La ganancia respecto a la regresión con parejas es positiva en M-A y M-B en el bootstrap por torneo; en \textbf{M-C el intervalo incluye cero}, así que no podemos afirmar una mejora allí.
+\end{itemize}
+
+\subsection{Qué falta para mejorar}
+Los equipos no explican las decisiones tomadas durante el combate ni qué cuatro Pokémon entran finalmente en juego. Como próximos pasos, habría que evaluar torneos nuevos y, si están disponibles antes de empezar, incorporar datos que describan mejor la estrategia prevista. No se utilizan teratipos porque están prohibidos en las regulaciones estudiadas.
+
+\begin{noteBox}
+\textbf{Respuesta a la pregunta inicial:} sí, es posible detectar ventaja estadística a partir de los equipos antes de empezar, pero la predicción sigue siendo moderada. El resultado debe interpretarse como \textbf{probabilidad estimada}, no como garantía de victoria.
+\end{noteBox}
+
+\vfill
+{\color{muted}\scriptsize \textbf{Fuente de todas las cifras y gráficos:} elaboración propia sobre el archivo \texttt{RetoFinal\_limpio.rar}, el notebook \texttt{PokemonChampion.ipynb} y sus resultados guardados. Las cifras de los modelos corresponden al corte de prueba del proyecto; algunos gráficos se refieren específicamente a LightGBM y se indican como tales. No se han entrenado modelos nuevos para generar este informe. Los sprites de Pokémon Database (pokemondb.net/sprites) no se incluyen en el repositorio; sin ellos el informe compila con el hueco reservado.}
+\end{document}

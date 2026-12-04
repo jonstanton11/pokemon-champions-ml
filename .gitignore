@@ -1,0 +1,14 @@
+# Datos de Limitless: contienen datos de jugadores y no se publican
+datos_limitless/
+
+# Sprites de Pokémon Database y PDF compilado del informe
+informe/sprites_pokemondb/
+informe/*.pdf
+informe/*.aux
+informe/*.log
+informe/*.out
+
+# Python y Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/

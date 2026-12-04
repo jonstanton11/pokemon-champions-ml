@@ -1,0 +1,288 @@
+{
+  "total_matches": 40546,
+  "total_team_matches": 81092,
+  "total_teams": 17663,
+  "events": 395,
+  "date_min": "2026-09-09",
+  "date_max": "2026-10-28",
+  "top_popular": [
+    {
+      "pokemon": "Rillaboom",
+      "matches": 38608,
+      "wins": 19509,
+      "wr": 50.53097803564028,
+      "n_teams": 8399,
+      "usage": 47.55137858800883
+    },
+    {
+      "pokemon": "Sneasler",
+      "matches": 30731,
+      "wins": 15615,
+      "wr": 50.811883765578735,
+      "n_teams": 6676,
+      "usage": 37.79652380682783
+    },
+    {
+      "pokemon": "Incineroar",
+      "matches": 27613,
+      "wins": 13925,
+      "wr": 50.42914569224641,
+      "n_teams": 5996,
+      "usage": 33.94666817641397
+    },
+    {
+      "pokemon": "Garchomp",
+      "matches": 21795,
+      "wins": 10986,
+      "wr": 50.406056434962146,
+      "n_teams": 4697,
+      "usage": 26.592311611843968
+    },
+    {
+      "pokemon": "Raichu",
+      "matches": 20059,
+      "wins": 10292,
+      "wr": 51.30863951343537,
+      "n_teams": 4347,
+      "usage": 24.610768272660362
+    },
+    {
+      "pokemon": "Gholdengo",
+      "matches": 17817,
+      "wins": 8961,
+      "wr": 50.29466240107762,
+      "n_teams": 3860,
+      "usage": 21.85359225499632
+    },
+    {
+      "pokemon": "Kingambit",
+      "matches": 17940,
+      "wins": 9389,
+      "wr": 52.3355629877369,
+      "n_teams": 3833,
+      "usage": 21.700730340259298
+    },
+    {
+      "pokemon": "Salamence",
+      "matches": 14613,
+      "wins": 7360,
+      "wr": 50.366112365701774,
+      "n_teams": 3198,
+      "usage": 18.105644567740477
+    },
+    {
+      "pokemon": "Archaludon",
+      "matches": 13443,
+      "wins": 6876,
+      "wr": 51.14929703191252,
+      "n_teams": 2857,
+      "usage": 16.175055200135876
+    }
+  ],
+  "top_winners": [
+    {
+      "pokemon": "Annihilape",
+      "matches": 2672,
+      "wins": 1470,
+      "wr": 55.01497005988024,
+      "n_teams": 543,
+      "usage": 3.07422295193342
+    },
+    {
+      "pokemon": "Eternal Flower Floette",
+      "matches": 8636,
+      "wins": 4648,
+      "wr": 53.82121352477999,
+      "n_teams": 1827,
+      "usage": 10.343656230538413
+    },
+    {
+      "pokemon": "Kommo-o",
+      "matches": 3123,
+      "wins": 1663,
+      "wr": 53.250080051232786,
+      "n_teams": 675,
+      "usage": 3.8215478684255224
+    },
+    {
+      "pokemon": "Dragonite",
+      "matches": 4353,
+      "wins": 2314,
+      "wr": 53.158741098093266,
+      "n_teams": 899,
+      "usage": 5.089735605503029
+    },
+    {
+      "pokemon": "Venusaur",
+      "matches": 5479,
+      "wins": 2900,
+      "wr": 52.929366672750504,
+      "n_teams": 1155,
+      "usage": 6.539093019305893
+    },
+    {
+      "pokemon": "Delphox",
+      "matches": 4788,
+      "wins": 2519,
+      "wr": 52.61069340016709,
+      "n_teams": 1022,
+      "usage": 5.786106550416124
+    },
+    {
+      "pokemon": "Charizard",
+      "matches": 12088,
+      "wins": 6356,
+      "wr": 52.58107213765718,
+      "n_teams": 2561,
+      "usage": 14.499235690426316
+    },
+    {
+      "pokemon": "Kingambit",
+      "matches": 17940,
+      "wins": 9389,
+      "wr": 52.3355629877369,
+      "n_teams": 3833,
+      "usage": 21.700730340259298
+    },
+    {
+      "pokemon": "Gengar",
+      "matches": 4786,
+      "wins": 2481,
+      "wr": 51.83869619724196,
+      "n_teams": 1009,
+      "usage": 5.712506369246447
+    },
+    {
+      "pokemon": "Hisuian Arcanine",
+      "matches": 9769,
+      "wins": 5029,
+      "wr": 51.47916879926297,
+      "n_teams": 2105,
+      "usage": 11.917567797089962
+    }
+  ],
+  "pairs": [
+    {
+      "a": "Eternal Flower Floette",
+      "b": "Sinistcha",
+      "matches": 1389,
+      "wins": 804,
+      "wr": 57.88336933045356
+    },
+    {
+      "a": "Eternal Flower Floette",
+      "b": "Kingambit",
+      "matches": 3218,
+      "wins": 1830,
+      "wr": 56.86761963952765
+    },
+    {
+      "a": "Dragonite",
+      "b": "Kingambit",
+      "matches": 1487,
+      "wins": 835,
+      "wr": 56.153328850033624
+    },
+    {
+      "a": "Delphox",
+      "b": "Kingambit",
+      "matches": 2429,
+      "wins": 1362,
+      "wr": 56.07245780156443
+    },
+    {
+      "a": "Sinistcha",
+      "b": "Sneasler",
+      "matches": 2092,
+      "wins": 1172,
+      "wr": 56.022944550669216
+    },
+    {
+      "a": "Delphox",
+      "b": "Incineroar",
+      "matches": 2562,
+      "wins": 1433,
+      "wr": 55.932864949258395
+    },
+    {
+      "a": "Delphox",
+      "b": "Sinistcha",
+      "matches": 2015,
+      "wins": 1125,
+      "wr": 55.831265508684865
+    },
+    {
+      "a": "Basculegion ♀",
+      "b": "Raichu",
+      "matches": 1443,
+      "wins": 804,
+      "wr": 55.71725571725572
+    },
+    {
+      "a": "Basculegion ♀",
+      "b": "Golisopod",
+      "matches": 1768,
+      "wins": 983,
+      "wr": 55.59954751131222
+    },
+    {
+      "a": "Basculegion",
+      "b": "Eternal Flower Floette",
+      "matches": 2056,
+      "wins": 1140,
+      "wr": 55.447470817120625
+    }
+  ],
+  "sets": [
+    {
+      "pokemon": "Rillaboom",
+      "objeto": "Eject Button",
+      "habilidad": "Grassy Surge",
+      "naturaleza": "Sassy",
+      "moves_key": "Fake Out | Grassy Glide | Protect | U-turn",
+      "matches": 924,
+      "wins": 529,
+      "wr": 57.25108225108225
+    },
+    {
+      "pokemon": "Sneasler",
+      "objeto": "Focus Sash",
+      "habilidad": "Poison Touch",
+      "naturaleza": "Jolly",
+      "moves_key": "Close Combat | Fake Out | Poison Jab | Quick Guard",
+      "matches": 1063,
+      "wins": 617,
+      "wr": 58.04327375352775
+    },
+    {
+      "pokemon": "Kingambit",
+      "objeto": "Life Orb",
+      "habilidad": "Defiant",
+      "naturaleza": "Adamant",
+      "moves_key": "Kowtow Cleave | Protect | Sucker Punch | Swords Dance",
+      "matches": 3028,
+      "wins": 1745,
+      "wr": 57.628797886393656
+    },
+    {
+      "pokemon": "Charizard",
+      "objeto": "Charizardite Y",
+      "habilidad": "Blaze",
+      "naturaleza": "Modest",
+      "moves_key": "Heat Wave | Protect | Solar Beam | Weather Ball",
+      "matches": 2476,
+      "wins": 1414,
+      "wr": 57.10823909531502
+    },
+    {
+      "pokemon": "Eternal Flower Floette",
+      "objeto": "Floettite",
+      "habilidad": "Flower Veil",
+      "naturaleza": "Modest",
+      "moves_key": "Calm Mind | Dazzling Gleam | Moonblast | Protect",
+      "matches": 2974,
+      "wins": 1634,
+      "wr": 54.942837928715534
+    }
+  ]
+}
