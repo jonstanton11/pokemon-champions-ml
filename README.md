@@ -72,6 +72,16 @@ El bootstrap por torneo confirma la mejora de la logística con validación temp
 (+0,86 puntos, IC95 0,29 a 1,52) y M-B (+0,81, IC95 0,17 a 1,47), pero no en M-C
 (−0,52, IC95 −1,64 a 0,43), la regulación con menos torneos de test.
 
+### Reproducibilidad
+
+El notebook se volvió a ejecutar de principio a fin el 4 de diciembre de 2026 con los mismos CSV.
+El mejor modelo (57,85 %), las métricas por regulación de la logística con validación temporal y la
+tabla de confianza salen idénticos. Los modelos que se ajustan con SGD o MiniBatchKMeans varían
+en la tercera cifra decimal: "Equipos completos + parejas" pasa de 57,29 % a 57,28 %, "LightGBM
++ clúster" de 56,02 % a 56,10 % y los intervalos del bootstrap se mueven menos de 0,03 puntos.
+Las conclusiones no cambian. El notebook guarda los resultados de la ejecución original, que son
+los que usa el informe.
+
 ## Límites
 
 - Lo que decide la mayoría de combates no está en la lista de equipo: qué cuatro Pokémon se
